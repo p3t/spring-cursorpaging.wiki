@@ -346,51 +346,52 @@ public String name() {
 ## Summary: The Layer Cake
 
 ```
-  +--------------------------------------------------+
-  |              REST Query Parameters               |
-  |  ?tags[]=x&search=*foo*&size=20&sort=name:ASC    |
-  +--------------------------------------------------+
+  +---------------------------------------------------+
+  |              REST Query Parameters                |
+  |  ?tags[]=x&search=*foo*&size=20&sort=name:ASC     |
+  +---------------------------------------------------+
                         |
                         v
-  +--------------------------------------------------+
-  |            Property Enum (FilterableProperty)    |
-  |  Maps param values -> JPA Attribute filters      |
-  |  Simple: .with(values)                           |
-  |  Complex: FilterRule with custom predicates      |
-  +--------------------------------------------------+
+  +---------------------------------------------------+
+  |            Property Enum (FilterableProperty)     |
+  |  Maps param values -> Attribute filters           |
+  |  Simple: .with(values)                            |
+  |  Complex: FilterRule with custom predicates       |
+  +---------------------------------------------------+
                         |
                         v
-  +--------------------------------------------------+
-  |            Sorting Enums (SortableProperty)      |
-  |  Maps field names -> JPA Attributes              |
-  |  Auto-appends lastModifiedAt + id for stability  |
-  +--------------------------------------------------+
+  +---------------------------------------------------+
+  |            Sorting Enums (SortableProperty)       |
+  |  Maps field names -> JPA Attributes               |
+  |  Auto-appends lastModifiedAt + id for stability   |
+  +---------------------------------------------------+
                         |
                         v
-  +--------------------------------------------------+
-  |              PageRequest<Entity>                 |
-  |  Immutable request object with filters + sort    |
-  |  Serializable to/from Base64 cursor              |
-  +--------------------------------------------------+
+  +---------------------------------------------------+
+  |              PageRequest<Entity>                  |
+  |  Immutable request object with filters + sort     |
+  |  Serializable to/from Base64 cursor               |
+  +---------------------------------------------------+
                         |
                         v
-  +--------------------------------------------------+
+  +---------------------------------------------------+
   |        CursorPageRepository.loadPage()            |
   |  Executes query, returns Page<Entity>             |
-  +--------------------------------------------------+
+  +---------------------------------------------------+
                         |
                         v
-  +--------------------------------------------------+
+  +---------------------------------------------------+
   |              Response with _links                 |
   |  self: current page cursor                        |
-  |  next: next page cursor (null if last page)       |
-  +--------------------------------------------------+
+  |  next: next page cursor (not-present if last page)|
+  +---------------------------------------------------+
 ```
 
 ---
+
 ## Where to go next?
 There are more funny things to do with cursors and paging:
-- Batchjobs can use pages/cursors to traverse large amount of data
+- Batch-jobs can use pages/cursors to traverse large amount of data
 - Resource based access & permission management can use filters for fine grained access definitions
 - And many more...
 
