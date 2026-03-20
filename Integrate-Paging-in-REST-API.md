@@ -15,7 +15,10 @@ This project uses the [`cursorpaging-jpa`](https://github.com/vigier/cursorpagin
 ## The Big Picture
 
 Here's how a paginated request flows through the system:
+
+<center>
 <img width="412" height="408" alt="2026-cursorpaging-api" src="https://github.com/user-attachments/assets/2d8e12bb-b18d-47bb-bcb5-40dd72d8a6dd" />
+</center>
 
 The cursor in the `next` link is a Base64-encoded blob that contains **all filter and sort state**. On subsequent requests, the client just sends back the cursor -- no need to repeat filters.
 
