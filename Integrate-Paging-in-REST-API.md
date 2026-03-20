@@ -4,7 +4,7 @@
 
 ## Why Cursor-Based Paging?
 
-If you've ever tried offset-based paging on a large dataset, you know the pain: skip 10,000 rows, read 50. The database cries. Your DBA cries. Everyone cries.
+If you've ever tried offset-based paging on a large dataset, you know the pain: skip 10,000 rows, read 50. The database cries. Your DBA cries. The customers are crying. Everyone cries.
 
 **Cursor-based paging** solves this by remembering *where you left off* rather than counting rows from the start. Think of it like a bookmark in a book, instead of saying "go to page 247" every time, you just flip to where the bookmark is.
 
@@ -15,7 +15,7 @@ This project uses the [`cursorpaging-jpa`](https://github.com/vigier/cursorpagin
 ## The Big Picture
 
 Here's how a paginated request flows through the system:
-<img width="864" height="486" alt="2026-cursorpaging-api" src="https://github.com/user-attachments/assets/b4082169-98c9-445d-875f-a717e6623806" />
+<img width="412" height="408" alt="2026-cursorpaging-api" src="https://github.com/user-attachments/assets/2d8e12bb-b18d-47bb-bcb5-40dd72d8a6dd" />
 
 The cursor in the `next` link is a Base64-encoded blob that contains **all filter and sort state**. On subsequent requests, the client just sends back the cursor -- no need to repeat filters.
 
