@@ -343,55 +343,17 @@ public String name() {
 
 ---
 
-## Summary: The Layer Cake
+## Summary: The steps from the request to the DB and back
 ```mermaid
 flowchart TD
-   REST["`REST Query Parameters
-   ?tags[]=x&search=*foo*&size=20&sort=name:ASC`"]
-   PROP["Property Enum (FilterableProperty)<br>Maps param values -> Attribute filters<br>Simple: .with(values)<br>Complex: FilterRule with custom predicates"]
-REST -> PROP
-```
+    A["<b>REST Query Parameters</b><br>?tags[]=x&search=*foo*&size=20&sort=name:ASC"]
+    B["<b>Property Enum (FilterableProperty)</b><br>Maps param values → Attribute filters<br>Simple: .with(values)<br>Complex: FilterRule with custom predicates"]
+    C["<b>Sorting Enums (SortableProperty)</b><br>Maps field names → JPA Attributes<br>Auto-appends lastModifiedAt + id for stability"]
+    D["<b>PageRequest&lt;Entity&gt;</b><br>Immutable request object with filters + sort<br>Serializable to/from Base64 cursor"]
+    E["<b>CursorPageRepository.loadPage()</b><br>Executes query, returns Page&lt;Entity&gt;"]
+    F["<b>Response with _links</b><br>self: current page cursor<br>next: next page cursor (not present if last page)"]
 
-```
-  +---------------------------------------------------+
-  |              REST Query Parameters                |
-  |  ?tags[]=x&search=*foo*&size=20&sort=name:ASC     |
-  +---------------------------------------------------+
-                        |
-                        v
-  +---------------------------------------------------+
-  |            Property Enum (FilterableProperty)     |
-  |  Maps param values -> Attribute filters           |
-  |  Simple: .with(values)                            |
-  |  Complex: FilterRule with custom predicates       |
-  +---------------------------------------------------+
-                        |
-                        v
-  +---------------------------------------------------+
-  |            Sorting Enums (SortableProperty)       |
-  |  Maps field names -> JPA Attributes               |
-  |  Auto-appends lastModifiedAt + id for stability   |
-  +---------------------------------------------------+
-                        |
-                        v
-  +---------------------------------------------------+
-  |              PageRequest<Entity>                  |
-  |  Immutable request object with filters + sort     |
-  |  Serializable to/from Base64 cursor               |
-  +---------------------------------------------------+
-                        |
-                        v
-  +---------------------------------------------------+
-  |        CursorPageRepository.loadPage()            |
-  |  Executes query, returns Page<Entity>             |
-  +---------------------------------------------------+
-                        |
-                        v
-  +---------------------------------------------------+
-  |              Response with _links                 |
-  |  self: current page cursor                        |
-  |  next: next page cursor (not-present if last page)|
-  +---------------------------------------------------+
+    A --> B --> C --> D --> E --> F
 ```
 
 ---
