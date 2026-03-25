@@ -344,6 +344,13 @@ public String name() {
 ---
 
 ## Summary: The Layer Cake
+```mermaid
+flowchart TD
+   REST["`REST Query Parameters
+   ?tags[]=x&search=*foo*&size=20&sort=name:ASC`"]
+   PROP["Property Enum (FilterableProperty)<br>Maps param values -> Attribute filters<br>Simple: .with(values)<br>Complex: FilterRule with custom predicates"]
+REST -> PROP
+```
 
 ```
   +---------------------------------------------------+
